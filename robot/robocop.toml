@@ -1,0 +1,10 @@
+# Configuration Robocop de la formation.
+# DOC02 (documentation de chaque test) est désactivée : nos noms de tests décrivent déjà le comportement vérifié.
+# C'est un choix d'équipe, à écrire et à justifier, pas un oubli.
+[tool.robocop.lint]
+ignore = ["DOC02"]
+configure = [
+    # La démonstration D05 enchaîne volontairement tout le cycle de vie dans un seul test.
+    "too-long-test-case.max_len=30",
+    "too-many-calls-in-test-case.max_calls=20",
+]

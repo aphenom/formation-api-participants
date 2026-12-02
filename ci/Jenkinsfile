@@ -1,0 +1,22 @@
+// Pipeline Jenkins de la démonstration D07, agent Windows (poste formateur).
+// Prérequis Jenkins : plugin Robot Framework installé.
+pipeline {
+    agent any
+    triggers { cron('H 2 * * 1-5') }   // campagne de nuit, du lundi au vendredi
+    stages {
+        stage('Tests API') {
+            steps {
+                // Bypass limité à ce script : la politique d'exécution du poste n'est pas modifiée.
+                bat 'powershell -NoProfile -ExecutionPolicy Bypass -File ci/executer_tests.ps1'
+            }
+        }
+    }
+    post {
+        always {
+            robot outputPath: 'resultats', outputFileName: 'output.xml',
+                  passThreshold: 100.0, unstableThreshold: 90.0
+            junit allowEmptyResults: true, testResults: 'resultats/xunit.xml'
+            archiveArtifacts artifacts: 'resultats/**', allowEmptyArchive: true
+        }
+    }
+}

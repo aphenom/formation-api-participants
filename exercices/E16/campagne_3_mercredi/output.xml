@@ -1,0 +1,635 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.5 (Python 3.12.3 on linux)" generated="2026-10-06T12:43:58.435019" rpa="false" schemaversion="5">
+<suite id="s1" name="Campagne mercredi" source="/home/claude/repo/robot/tests">
+<kw name="Reinitialiser Les Donnees" owner="api_souscriptions" type="SETUP">
+<kw name="Obtenir Un Jeton" owner="api_souscriptions">
+<variable name="&amp;{formulaire}">
+<msg time="2026-10-06T12:43:58.540151" level="INFO">&amp;{formulaire} = { grant_type=client_credentials | client_id=appli-admin | client_secret=secret-admin }</msg>
+<var>grant_type=client_credentials</var>
+<var>client_id=${client_id}</var>
+<var>client_secret=${client_secret}</var>
+<status status="PASS" start="2026-10-06T12:43:58.539928" elapsed="0.000263"/>
+</variable>
+<kw name="POST" owner="RequestsLibrary">
+<msg time="2026-10-06T12:43:58.586125" level="INFO">POST Request : url=http://localhost:8000/v1/token 
+ path_url=/v1/token 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Length': '78', 'Content-Type': 'application/x-www-form-urlencoded'} 
+ body=grant_type=client_credentials&amp;client_id=appli-admin&amp;client_secret=secret-admin 
+ </msg>
+<msg time="2026-10-06T12:43:58.586249" level="INFO">POST Response : url=http://localhost:8000/v1/token 
+ status=200, reason=OK 
+ headers={'date': 'Tue, 06 Oct 2026 12:43:57 GMT', 'server': 'uvicorn', 'content-length': '286', 'content-type': 'application/json'} 
+ body={"access_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhcHBsaS1hZG1pbiIsImF1ZCI6ImFwaS1zb3VzY3JpcHRpb25zIiwiaWF0IjoxNzkxMjkwNjM4LCJleHAiOjE3OTEyOTQyMzgsInNjb3BlIjoiYWRtaW4ifQ.gWwWWlSgAP-71NW6ZMKcbwDn7VGfFQpSpxvxNdOU6XM","token_type":"Bearer","expires_in":3600,"scope":"admin"} 
+ </msg>
+<msg time="2026-10-06T12:43:58.586515" level="INFO">${reponse} = &lt;Response [200]&gt;</msg>
+<var>${reponse}</var>
+<arg>${BASE_URL}/v1/token</arg>
+<arg>data=${formulaire}</arg>
+<arg>expected_status=200</arg>
+<doc>Sends a POST request.</doc>
+<status status="PASS" start="2026-10-06T12:43:58.540568" elapsed="0.045987"/>
+</kw>
+<return>
+<value>${reponse.json()}[access_token]</value>
+<status status="PASS" start="2026-10-06T12:43:58.586672" elapsed="0.000070"/>
+</return>
+<msg time="2026-10-06T12:43:58.587127" level="INFO">${jeton} = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhcHBsaS1hZG1pbiIsImF1ZCI6ImFwaS1zb3VzY3JpcHRpb25zIiwiaWF0IjoxNzkxMjkwNjM4LCJleHAiOjE3OTEyOTQyMzgsInNjb3BlIjoiYWRtaW4ifQ.gWwWWlSgAP-71NW6ZMKcbwDn7VGfFQpS...</msg>
+<var>${jeton}</var>
+<arg>appli-admin</arg>
+<arg>secret-admin</arg>
+<doc>Couche technique. Demande un jeton OAuth2 client_credentials et le retourne.</doc>
+<status status="PASS" start="2026-10-06T12:43:58.539735" elapsed="0.047430"/>
+</kw>
+<variable name="&amp;{entetes}">
+<msg time="2026-10-06T12:43:58.587450" level="INFO">&amp;{entetes} = { Authorization=Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhcHBsaS1hZG1pbiIsImF1ZCI6ImFwaS1zb3VzY3JpcHRpb25zIiwiaWF0IjoxNzkxMjkwNjM4LCJleHAiOjE3OTEyOTQyMzgsInNjb3BlIjoiYWRtaW4ifQ.gWwWWlSgA...</msg>
+<var>Authorization=Bearer ${jeton}</var>
+<status status="PASS" start="2026-10-06T12:43:58.587249" elapsed="0.000254"/>
+</variable>
+<kw name="POST" owner="RequestsLibrary">
+<msg time="2026-10-06T12:43:58.591832" level="INFO">POST Request : url=http://localhost:8000/v1/admin/reinitialiser 
+ path_url=/v1/admin/reinitialiser 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhcHBsaS1hZG1pbiIsImF1ZCI6ImFwaS1zb3VzY3JpcHRpb25zIiwiaWF0IjoxNzkxMjkwNjM4LCJleHAiOjE3OTEyOTQyMzgsInNjb3BlIjoiYWRtaW4ifQ.gWwWWlSgAP-71NW6ZMKcbwDn7VGfFQpSpxvxNdOU6XM', 'Content-Length': '0'} 
+ body=None 
+ </msg>
+<msg time="2026-10-06T12:43:58.591905" level="INFO">POST Response : url=http://localhost:8000/v1/admin/reinitialiser 
+ status=204, reason=No Content 
+ headers={'date': 'Tue, 06 Oct 2026 12:43:57 GMT', 'server': 'uvicorn'} 
+ body=None 
+ </msg>
+<arg>${BASE_URL}/v1/admin/reinitialiser</arg>
+<arg>headers=${entetes}</arg>
+<arg>expected_status=204</arg>
+<doc>Sends a POST request.</doc>
+<status status="PASS" start="2026-10-06T12:43:58.587689" elapsed="0.004298"/>
+</kw>
+<doc>Remet l'API dans son état initial. Appelé en préparation de suite.</doc>
+<status status="PASS" start="2026-10-06T12:43:58.539428" elapsed="0.052650"/>
+</kw>
+<suite id="s1-s1" name="E13 Souscriptions" source="/home/claude/repo/robot/tests/e13_souscriptions.robot">
+<kw name="Preparer La Suite" type="SETUP">
+<kw name="Ouvrir Une Session Authentifiee" owner="api_souscriptions">
+<kw name="Obtenir Un Jeton" owner="api_souscriptions">
+<variable name="&amp;{formulaire}">
+<msg time="2026-10-06T12:43:58.596444" level="INFO">&amp;{formulaire} = { grant_type=client_credentials | client_id=appli-partenaire | client_secret=secret-partenaire }</msg>
+<var>grant_type=client_credentials</var>
+<var>client_id=${client_id}</var>
+<var>client_secret=${client_secret}</var>
+<status status="PASS" start="2026-10-06T12:43:58.596258" elapsed="0.000245"/>
+</variable>
+<kw name="POST" owner="RequestsLibrary">
+<msg time="2026-10-06T12:43:58.599988" level="INFO">POST Request : url=http://localhost:8000/v1/token 
+ path_url=/v1/token 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Length': '88', 'Content-Type': 'application/x-www-form-urlencoded'} 
+ body=grant_type=client_credentials&amp;client_id=appli-partenaire&amp;client_secret=secret-partenaire 
+ </msg>
+<msg time="2026-10-06T12:43:58.600060" level="INFO">POST Response : url=http://localhost:8000/v1/token 
+ status=200, reason=OK 
+ headers={'date': 'Tue, 06 Oct 2026 12:43:57 GMT', 'server': 'uvicorn', 'content-length': '537', 'content-type': 'application/json'} 
+ body={"access_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhcHBsaS1wYXJ0ZW5haXJlIiwiYXVkIjoiYXBpLXNvdXNjcmlwdGlvbnMiLCJpYXQiOjE3OTEyOTA2MzgsImV4cCI6MTc5MTI5NDIzOCwic2NvcGUiOiJvZmZyZXM6cmVhZCBhYm9ubmVzOnJlYWQgYWJvbm5lczp3cml0ZSBzb3VzY3JpcHRpb25zOnJlYWQgc291c2NyaXB0aW9uczp3cml0ZSB0cmFuc2ZlcnRzOnJlYWQgdHJhbnNmZXJ0czp3cml0ZSJ9.OKwpRF2pYWcWWhhAiheInmB07oncuDcRmjflrkjt6LA","token_type":"Bearer","expires_in":3600,"scope":"offres:read abonnes:read abonnes:write souscriptions:read souscriptions:write transferts:read transferts:write"} 
+ </msg>
+<msg time="2026-10-06T12:43:58.600425" level="INFO">${reponse} = &lt;Response [200]&gt;</msg>
+<var>${reponse}</var>
+<arg>${BASE_URL}/v1/token</arg>
+<arg>data=${formulaire}</arg>
+<arg>expected_status=200</arg>
+<doc>Sends a POST request.</doc>
+<status status="PASS" start="2026-10-06T12:43:58.596656" elapsed="0.003807"/>
+</kw>
+<return>
+<value>${reponse.json()}[access_token]</value>
+<status status="PASS" start="2026-10-06T12:43:58.600569" elapsed="0.000056"/>
+</return>
+<msg time="2026-10-06T12:43:58.600906" level="INFO">${jeton} = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhcHBsaS1wYXJ0ZW5haXJlIiwiYXVkIjoiYXBpLXNvdXNjcmlwdGlvbnMiLCJpYXQiOjE3OTEyOTA2MzgsImV4cCI6MTc5MTI5NDIzOCwic2NvcGUiOiJvZmZyZXM6cmVhZCBhYm9ubmVzOnJlYWQgYWJ...</msg>
+<var>${jeton}</var>
+<arg>${client_id}</arg>
+<arg>${client_secret}</arg>
+<doc>Couche technique. Demande un jeton OAuth2 client_credentials et le retourne.</doc>
+<status status="PASS" start="2026-10-06T12:43:58.596046" elapsed="0.004889"/>
+</kw>
+<variable name="&amp;{entetes}">
+<msg time="2026-10-06T12:43:58.601141" level="INFO">&amp;{entetes} = { Authorization=Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhcHBsaS1wYXJ0ZW5haXJlIiwiYXVkIjoiYXBpLXNvdXNjcmlwdGlvbnMiLCJpYXQiOjE3OTEyOTA2MzgsImV4cCI6MTc5MTI5NDIzOCwic2NvcGUiOiJvZmZyZXM6cmVh...</msg>
+<var>Authorization=Bearer ${jeton}</var>
+<status status="PASS" start="2026-10-06T12:43:58.600991" elapsed="0.000175"/>
+</variable>
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2026-10-06T12:43:58.601706" level="INFO">Creating Session using : alias=api, url=http://localhost:8000, headers={'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhcHBsaS1wYXJ0ZW5haXJlIiwiYXVkIjoiYXBpLXNvdXNjcmlwdGlvbnMiLCJpYXQiOjE3OTEyOTA2MzgsImV4cCI6MTc5MTI5NDIzOCwic2NvcGUiOiJvZmZyZXM6cmVhZCBhYm9ubmVzOnJlYWQgYWJvbm5lczp3cml0ZSBzb3VzY3JpcHRpb25zOnJlYWQgc291c2NyaXB0aW9uczp3cml0ZSB0cmFuc2ZlcnRzOnJlYWQgdHJhbnNmZXJ0czp3cml0ZSJ9.OKwpRF2pYWcWWhhAiheInmB07oncuDcRmjflrkjt6LA'},                     cookies={}, auth=None, timeout=5, proxies=None, verify=False,                     debug=0 </msg>
+<arg>${alias}</arg>
+<arg>${BASE_URL}</arg>
+<arg>headers=${entetes}</arg>
+<arg>timeout=5</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2026-10-06T12:43:58.601384" elapsed="0.000558"/>
+</kw>
+<doc>Couche technique. Crée une session HTTP avec un jeton valide dans l'en-tête Authorization.</doc>
+<status status="PASS" start="2026-10-06T12:43:58.595719" elapsed="0.006292"/>
+</kw>
+<kw name="Ouvrir Une Session Authentifiee" owner="api_souscriptions">
+<kw name="Obtenir Un Jeton" owner="api_souscriptions">
+<variable name="&amp;{formulaire}">
+<msg time="2026-10-06T12:43:58.602936" level="INFO">&amp;{formulaire} = { grant_type=client_credentials | client_id=appli-lecture | client_secret=secret-lecture }</msg>
+<var>grant_type=client_credentials</var>
+<var>client_id=${client_id}</var>
+<var>client_secret=${client_secret}</var>
+<status status="PASS" start="2026-10-06T12:43:58.602761" elapsed="0.000206"/>
+</variable>
+<kw name="POST" owner="RequestsLibrary">
+<msg time="2026-10-06T12:43:58.606172" level="INFO">POST Request : url=http://localhost:8000/v1/token 
+ path_url=/v1/token 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Length': '82', 'Content-Type': 'application/x-www-form-urlencoded'} 
+ body=grant_type=client_credentials&amp;client_id=appli-lecture&amp;client_secret=secret-lecture 
+ </msg>
+<msg time="2026-10-06T12:43:58.606240" level="INFO">POST Response : url=http://localhost:8000/v1/token 
+ status=200, reason=OK 
+ headers={'date': 'Tue, 06 Oct 2026 12:43:57 GMT', 'server': 'uvicorn', 'content-length': '386', 'content-type': 'application/json'} 
+ body={"access_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhcHBsaS1sZWN0dXJlIiwiYXVkIjoiYXBpLXNvdXNjcmlwdGlvbnMiLCJpYXQiOjE3OTEyOTA2MzgsImV4cCI6MTc5MTI5NDIzOCwic2NvcGUiOiJhYm9ubmVzOnJlYWQgc291c2NyaXB0aW9uczpyZWFkIHRyYW5zZmVydHM6cmVhZCJ9.VqqtrKdVARxrA9k_AZaQ9gMZIY0ucvbE0OS6Qq_W4lA","token_type":"Bearer","expires_in":3600,"scope":"abonnes:read souscriptions:read transferts:read"} 
+ </msg>
+<msg time="2026-10-06T12:43:58.606356" level="INFO">${reponse} = &lt;Response [200]&gt;</msg>
+<var>${reponse}</var>
+<arg>${BASE_URL}/v1/token</arg>
+<arg>data=${formulaire}</arg>
+<arg>expected_status=200</arg>
+<doc>Sends a POST request.</doc>
+<status status="PASS" start="2026-10-06T12:43:58.603092" elapsed="0.003288"/>
+</kw>
+<return>
+<value>${reponse.json()}[access_token]</value>
+<status status="PASS" start="2026-10-06T12:43:58.606443" elapsed="0.000063"/>
+</return>
+<msg time="2026-10-06T12:43:58.606746" level="INFO">${jeton} = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhcHBsaS1sZWN0dXJlIiwiYXVkIjoiYXBpLXNvdXNjcmlwdGlvbnMiLCJpYXQiOjE3OTEyOTA2MzgsImV4cCI6MTc5MTI5NDIzOCwic2NvcGUiOiJhYm9ubmVzOnJlYWQgc291c2NyaXB0aW9uczpyZWF...</msg>
+<var>${jeton}</var>
+<arg>${client_id}</arg>
+<arg>${client_secret}</arg>
+<doc>Couche technique. Demande un jeton OAuth2 client_credentials et le retourne.</doc>
+<status status="PASS" start="2026-10-06T12:43:58.602557" elapsed="0.004230"/>
+</kw>
+<variable name="&amp;{entetes}">
+<msg time="2026-10-06T12:43:58.606965" level="INFO">&amp;{entetes} = { Authorization=Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhcHBsaS1sZWN0dXJlIiwiYXVkIjoiYXBpLXNvdXNjcmlwdGlvbnMiLCJpYXQiOjE3OTEyOTA2MzgsImV4cCI6MTc5MTI5NDIzOCwic2NvcGUiOiJhYm9ubmVzOnJlYWQg...</msg>
+<var>Authorization=Bearer ${jeton}</var>
+<status status="PASS" start="2026-10-06T12:43:58.606836" elapsed="0.000153"/>
+</variable>
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2026-10-06T12:43:58.607389" level="INFO">Creating Session using : alias=lecture, url=http://localhost:8000, headers={'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhcHBsaS1sZWN0dXJlIiwiYXVkIjoiYXBpLXNvdXNjcmlwdGlvbnMiLCJpYXQiOjE3OTEyOTA2MzgsImV4cCI6MTc5MTI5NDIzOCwic2NvcGUiOiJhYm9ubmVzOnJlYWQgc291c2NyaXB0aW9uczpyZWFkIHRyYW5zZmVydHM6cmVhZCJ9.VqqtrKdVARxrA9k_AZaQ9gMZIY0ucvbE0OS6Qq_W4lA'},                     cookies={}, auth=None, timeout=5, proxies=None, verify=False,                     debug=0 </msg>
+<arg>${alias}</arg>
+<arg>${BASE_URL}</arg>
+<arg>headers=${entetes}</arg>
+<arg>timeout=5</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2026-10-06T12:43:58.607136" elapsed="0.000443"/>
+</kw>
+<arg>appli-lecture</arg>
+<arg>secret-lecture</arg>
+<arg>alias=lecture</arg>
+<doc>Couche technique. Crée une session HTTP avec un jeton valide dans l'en-tête Authorization.</doc>
+<status status="PASS" start="2026-10-06T12:43:58.602183" elapsed="0.005466"/>
+</kw>
+<kw name="Ouvrir Une Session Authentifiee" owner="api_souscriptions">
+<kw name="Obtenir Un Jeton" owner="api_souscriptions">
+<variable name="&amp;{formulaire}">
+<msg time="2026-10-06T12:43:58.608544" level="INFO">&amp;{formulaire} = { grant_type=client_credentials | client_id=appli-abonne-1 | client_secret=secret-abonne-1 }</msg>
+<var>grant_type=client_credentials</var>
+<var>client_id=${client_id}</var>
+<var>client_secret=${client_secret}</var>
+<status status="PASS" start="2026-10-06T12:43:58.608348" elapsed="0.000225"/>
+</variable>
+<kw name="POST" owner="RequestsLibrary">
+<msg time="2026-10-06T12:43:58.612205" level="INFO">POST Request : url=http://localhost:8000/v1/token 
+ path_url=/v1/token 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Length': '84', 'Content-Type': 'application/x-www-form-urlencoded'} 
+ body=grant_type=client_credentials&amp;client_id=appli-abonne-1&amp;client_secret=secret-abonne-1 
+ </msg>
+<msg time="2026-10-06T12:43:58.612274" level="INFO">POST Response : url=http://localhost:8000/v1/token 
+ status=200, reason=OK 
+ headers={'date': 'Tue, 06 Oct 2026 12:43:57 GMT', 'server': 'uvicorn', 'content-length': '385', 'content-type': 'application/json'} 
+ body={"access_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhcHBsaS1hYm9ubmUtMSIsImF1ZCI6ImFwaS1zb3VzY3JpcHRpb25zIiwiaWF0IjoxNzkxMjkwNjM4LCJleHAiOjE3OTEyOTQyMzgsInNjb3BlIjoic291c2NyaXB0aW9uczpyZWFkIHNvdXNjcmlwdGlvbnM6d3JpdGUiLCJhYm9ubmVfaWQiOjF9.W72mHgSf6hSw9rZ9ZoU48_WuFvNmQZ4wT_vUyKHFfek","token_type":"Bearer","expires_in":3600,"scope":"souscriptions:read souscriptions:write"} 
+ </msg>
+<msg time="2026-10-06T12:43:58.612645" level="INFO">${reponse} = &lt;Response [200]&gt;</msg>
+<var>${reponse}</var>
+<arg>${BASE_URL}/v1/token</arg>
+<arg>data=${formulaire}</arg>
+<arg>expected_status=200</arg>
+<doc>Sends a POST request.</doc>
+<status status="PASS" start="2026-10-06T12:43:58.608699" elapsed="0.003978"/>
+</kw>
+<return>
+<value>${reponse.json()}[access_token]</value>
+<status status="PASS" start="2026-10-06T12:43:58.612741" elapsed="0.000050"/>
+</return>
+<msg time="2026-10-06T12:43:58.613018" level="INFO">${jeton} = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhcHBsaS1hYm9ubmUtMSIsImF1ZCI6ImFwaS1zb3VzY3JpcHRpb25zIiwiaWF0IjoxNzkxMjkwNjM4LCJleHAiOjE3OTEyOTQyMzgsInNjb3BlIjoic291c2NyaXB0aW9uczpyZWFkIHNvdXNjcmlwdGl...</msg>
+<var>${jeton}</var>
+<arg>${client_id}</arg>
+<arg>${client_secret}</arg>
+<doc>Couche technique. Demande un jeton OAuth2 client_credentials et le retourne.</doc>
+<status status="PASS" start="2026-10-06T12:43:58.608156" elapsed="0.004890"/>
+</kw>
+<variable name="&amp;{entetes}">
+<msg time="2026-10-06T12:43:58.613293" level="INFO">&amp;{entetes} = { Authorization=Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhcHBsaS1hYm9ubmUtMSIsImF1ZCI6ImFwaS1zb3VzY3JpcHRpb25zIiwiaWF0IjoxNzkxMjkwNjM4LCJleHAiOjE3OTEyOTQyMzgsInNjb3BlIjoic291c2NyaXB0aW9u...</msg>
+<var>Authorization=Bearer ${jeton}</var>
+<status status="PASS" start="2026-10-06T12:43:58.613096" elapsed="0.000256"/>
+</variable>
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2026-10-06T12:43:58.613807" level="INFO">Creating Session using : alias=abonne1, url=http://localhost:8000, headers={'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhcHBsaS1hYm9ubmUtMSIsImF1ZCI6ImFwaS1zb3VzY3JpcHRpb25zIiwiaWF0IjoxNzkxMjkwNjM4LCJleHAiOjE3OTEyOTQyMzgsInNjb3BlIjoic291c2NyaXB0aW9uczpyZWFkIHNvdXNjcmlwdGlvbnM6d3JpdGUiLCJhYm9ubmVfaWQiOjF9.W72mHgSf6hSw9rZ9ZoU48_WuFvNmQZ4wT_vUyKHFfek'},                     cookies={}, auth=None, timeout=5, proxies=None, verify=False,                     debug=0 </msg>
+<arg>${alias}</arg>
+<arg>${BASE_URL}</arg>
+<arg>headers=${entetes}</arg>
+<arg>timeout=5</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2026-10-06T12:43:58.613531" elapsed="0.000411"/>
+</kw>
+<arg>appli-abonne-1</arg>
+<arg>secret-abonne-1</arg>
+<arg>alias=abonne1</arg>
+<doc>Couche technique. Crée une session HTTP avec un jeton valide dans l'en-tête Authorization.</doc>
+<status status="PASS" start="2026-10-06T12:43:58.607831" elapsed="0.006176"/>
+</kw>
+<doc>Ouvre trois sessions : partenaire (api), lecture seule (lecture), abonné 1 (abonne1).</doc>
+<status status="PASS" start="2026-10-06T12:43:58.595237" elapsed="0.018822"/>
+</kw>
+<test id="s1-s1-t1" name="CT01 Lister Les Souscriptions D'Un Abonne Existant" line="20">
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2026-10-06T12:43:58.618022" level="INFO">GET Request : url=http://localhost:8000/v1/abonnes/1/souscriptions 
+ path_url=/v1/abonnes/1/souscriptions 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhcHBsaS1wYXJ0ZW5haXJlIiwiYXVkIjoiYXBpLXNvdXNjcmlwdGlvbnMiLCJpYXQiOjE3OTEyOTA2MzgsImV4cCI6MTc5MTI5NDIzOCwic2NvcGUiOiJvZmZyZXM6cmVhZCBhYm9ubmVzOnJlYWQgYWJvbm5lczp3cml0ZSBzb3VzY3JpcHRpb25zOnJlYWQgc291c2NyaXB0aW9uczp3cml0ZSB0cmFuc2ZlcnRzOnJlYWQgdHJhbnNmZXJ0czp3cml0ZSJ9.OKwpRF2pYWcWWhhAiheInmB07oncuDcRmjflrkjt6LA'} 
+ body=None 
+ </msg>
+<msg time="2026-10-06T12:43:58.618090" level="INFO">GET Response : url=http://localhost:8000/v1/abonnes/1/souscriptions 
+ status=200, reason=OK 
+ headers={'date': 'Tue, 06 Oct 2026 12:43:57 GMT', 'server': 'uvicorn', 'content-length': '136', 'content-type': 'application/json'} 
+ body=[{"id":1,"abonne_id":1,"offre_id":2,"date_souscription":"2026-10-01","date_expiration":"2026-10-08","statut":"active","prix_paye":1000}] 
+ </msg>
+<msg time="2026-10-06T12:43:58.618204" level="INFO">${reponse} = &lt;Response [200]&gt;</msg>
+<var>${reponse}</var>
+<arg>api</arg>
+<arg>/v1/abonnes/${ABONNE_ACTIF}/souscriptions</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-10-06T12:43:58.614612" elapsed="0.003617"/>
+</kw>
+<kw name="Status Should Be" owner="RequestsLibrary">
+<arg>200</arg>
+<arg>${reponse}</arg>
+<doc>Fails if response status code is different than the expected.</doc>
+<status status="PASS" start="2026-10-06T12:43:58.618393" elapsed="0.000263"/>
+</kw>
+<kw name="Should Not Be Empty" owner="BuiltIn">
+<msg time="2026-10-06T12:43:58.619401" level="INFO">Length is 1.</msg>
+<arg>${reponse.json()}</arg>
+<doc>Verifies that the given item is not empty.</doc>
+<status status="PASS" start="2026-10-06T12:43:58.618781" elapsed="0.000672"/>
+</kw>
+<tag>positif</tag>
+<tag>smoke</tag>
+<status status="PASS" start="2026-10-06T12:43:58.614139" elapsed="0.005465"/>
+</test>
+<test id="s1-s1-t2" name="CT02 Souscrire Une Offre Valide Debite Le Credit" line="26">
+<kw name="Lire Le Credit" owner="api_souscriptions">
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2026-10-06T12:43:58.623361" level="INFO">GET Request : url=http://localhost:8000/v1/abonnes/1 
+ path_url=/v1/abonnes/1 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhcHBsaS1wYXJ0ZW5haXJlIiwiYXVkIjoiYXBpLXNvdXNjcmlwdGlvbnMiLCJpYXQiOjE3OTEyOTA2MzgsImV4cCI6MTc5MTI5NDIzOCwic2NvcGUiOiJvZmZyZXM6cmVhZCBhYm9ubmVzOnJlYWQgYWJvbm5lczp3cml0ZSBzb3VzY3JpcHRpb25zOnJlYWQgc291c2NyaXB0aW9uczp3cml0ZSB0cmFuc2ZlcnRzOnJlYWQgdHJhbnNmZXJ0czp3cml0ZSJ9.OKwpRF2pYWcWWhhAiheInmB07oncuDcRmjflrkjt6LA'} 
+ body=None 
+ </msg>
+<msg time="2026-10-06T12:43:58.623429" level="INFO">GET Response : url=http://localhost:8000/v1/abonnes/1 
+ status=200, reason=OK 
+ headers={'date': 'Tue, 06 Oct 2026 12:43:57 GMT', 'server': 'uvicorn', 'content-length': '126', 'content-type': 'application/json'} 
+ body={"id":1,"msisdn":"+2250700000001","nom":"Kouassi","prenom":"Awa","statut":"actif","credit":12000,"date_creation":"2026-01-15"} 
+ </msg>
+<msg time="2026-10-06T12:43:58.623574" level="INFO">${reponse} = &lt;Response [200]&gt;</msg>
+<var>${reponse}</var>
+<arg>api</arg>
+<arg>/v1/abonnes/${abonne_id}</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-10-06T12:43:58.620529" elapsed="0.003076"/>
+</kw>
+<return>
+<value>${reponse.json()}[credit]</value>
+<status status="PASS" start="2026-10-06T12:43:58.623690" elapsed="0.000042"/>
+</return>
+<msg time="2026-10-06T12:43:58.623971" level="INFO">${credit_avant} = 12000</msg>
+<var>${credit_avant}</var>
+<arg>${ABONNE_ACTIF}</arg>
+<doc>Couche métier. Retourne le crédit courant d'un abonné.</doc>
+<status status="PASS" start="2026-10-06T12:43:58.620232" elapsed="0.003765"/>
+</kw>
+<kw name="Souscrire Un Forfait" owner="api_souscriptions">
+<variable name="&amp;{corps}">
+<msg time="2026-10-06T12:43:58.624636" level="INFO">&amp;{corps} = { offre_id=2 }</msg>
+<var>offre_id=${offre_id}</var>
+<status status="PASS" start="2026-10-06T12:43:58.624463" elapsed="0.000201"/>
+</variable>
+<kw name="POST On Session" owner="RequestsLibrary">
+<msg time="2026-10-06T12:43:58.628570" level="INFO">POST Request : url=http://localhost:8000/v1/abonnes/1/souscriptions 
+ path_url=/v1/abonnes/1/souscriptions 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhcHBsaS1wYXJ0ZW5haXJlIiwiYXVkIjoiYXBpLXNvdXNjcmlwdGlvbnMiLCJpYXQiOjE3OTEyOTA2MzgsImV4cCI6MTc5MTI5NDIzOCwic2NvcGUiOiJvZmZyZXM6cmVhZCBhYm9ubmVzOnJlYWQgYWJvbm5lczp3cml0ZSBzb3VzY3JpcHRpb25zOnJlYWQgc291c2NyaXB0aW9uczp3cml0ZSB0cmFuc2ZlcnRzOnJlYWQgdHJhbnNmZXJ0czp3cml0ZSJ9.OKwpRF2pYWcWWhhAiheInmB07oncuDcRmjflrkjt6LA', 'Content-Length': '17', 'Content-Type': 'application/json'} 
+ body=b'{"offre_id": "2"}' 
+ </msg>
+<msg time="2026-10-06T12:43:58.628640" level="INFO">POST Response : url=http://localhost:8000/v1/abonnes/1/souscriptions 
+ status=201, reason=Created 
+ headers={'date': 'Tue, 06 Oct 2026 12:43:57 GMT', 'server': 'uvicorn', 'location': '/v1/abonnes/1/souscriptions/2', 'content-length': '134', 'content-type': 'application/json'} 
+ body={"id":2,"abonne_id":1,"offre_id":2,"date_souscription":"2026-10-06","date_expiration":"2026-10-13","statut":"active","prix_paye":1000} 
+ </msg>
+<msg time="2026-10-06T12:43:58.628761" level="INFO">${reponse} = &lt;Response [201]&gt;</msg>
+<var>${reponse}</var>
+<arg>${session}</arg>
+<arg>/v1/abonnes/${abonne_id}/souscriptions</arg>
+<arg>json=${corps}</arg>
+<arg>expected_status=anything</arg>
+<doc>Sends a POST request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-10-06T12:43:58.624799" elapsed="0.003989"/>
+</kw>
+<return>
+<value>${reponse}</value>
+<status status="PASS" start="2026-10-06T12:43:58.628855" elapsed="0.000042"/>
+</return>
+<msg time="2026-10-06T12:43:58.629009" level="INFO">${reponse} = &lt;Response [201]&gt;</msg>
+<var>${reponse}</var>
+<arg>${ABONNE_ACTIF}</arg>
+<arg>${OFFRE_SEMAINE}</arg>
+<doc>Couche métier. Envoie la souscription et retourne la réponse, sans présumer du statut.</doc>
+<status status="PASS" start="2026-10-06T12:43:58.624191" elapsed="0.004843"/>
+</kw>
+<kw name="Status Should Be" owner="RequestsLibrary">
+<arg>201</arg>
+<arg>${reponse}</arg>
+<doc>Fails if response status code is different than the expected.</doc>
+<status status="PASS" start="2026-10-06T12:43:58.629221" elapsed="0.000222"/>
+</kw>
+<kw name="Should Start With" owner="BuiltIn">
+<arg>${reponse.headers}[Location]</arg>
+<arg>/v1/abonnes/${ABONNE_ACTIF}/souscriptions/</arg>
+<doc>Fails if the string `str1` does not start with the string `str2`.</doc>
+<status status="PASS" start="2026-10-06T12:43:58.629604" elapsed="0.000791"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-10-06T12:43:58.630953" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${reponse.json()}[prix_paye]</arg>
+<arg>1000</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-10-06T12:43:58.630577" elapsed="0.000447"/>
+</kw>
+<kw name="Lire Le Credit" owner="api_souscriptions">
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2026-10-06T12:43:58.634058" level="INFO">GET Request : url=http://localhost:8000/v1/abonnes/1 
+ path_url=/v1/abonnes/1 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhcHBsaS1wYXJ0ZW5haXJlIiwiYXVkIjoiYXBpLXNvdXNjcmlwdGlvbnMiLCJpYXQiOjE3OTEyOTA2MzgsImV4cCI6MTc5MTI5NDIzOCwic2NvcGUiOiJvZmZyZXM6cmVhZCBhYm9ubmVzOnJlYWQgYWJvbm5lczp3cml0ZSBzb3VzY3JpcHRpb25zOnJlYWQgc291c2NyaXB0aW9uczp3cml0ZSB0cmFuc2ZlcnRzOnJlYWQgdHJhbnNmZXJ0czp3cml0ZSJ9.OKwpRF2pYWcWWhhAiheInmB07oncuDcRmjflrkjt6LA'} 
+ body=None 
+ </msg>
+<msg time="2026-10-06T12:43:58.634132" level="INFO">GET Response : url=http://localhost:8000/v1/abonnes/1 
+ status=200, reason=OK 
+ headers={'date': 'Tue, 06 Oct 2026 12:43:57 GMT', 'server': 'uvicorn', 'content-length': '126', 'content-type': 'application/json'} 
+ body={"id":1,"msisdn":"+2250700000001","nom":"Kouassi","prenom":"Awa","statut":"actif","credit":11000,"date_creation":"2026-01-15"} 
+ </msg>
+<msg time="2026-10-06T12:43:58.634239" level="INFO">${reponse} = &lt;Response [200]&gt;</msg>
+<var>${reponse}</var>
+<arg>api</arg>
+<arg>/v1/abonnes/${abonne_id}</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-10-06T12:43:58.631507" elapsed="0.002758"/>
+</kw>
+<return>
+<value>${reponse.json()}[credit]</value>
+<status status="PASS" start="2026-10-06T12:43:58.634326" elapsed="0.000037"/>
+</return>
+<msg time="2026-10-06T12:43:58.634614" level="INFO">${credit_apres} = 11000</msg>
+<var>${credit_apres}</var>
+<arg>${ABONNE_ACTIF}</arg>
+<doc>Couche métier. Retourne le crédit courant d'un abonné.</doc>
+<status status="PASS" start="2026-10-06T12:43:58.631196" elapsed="0.003446"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<arg>${credit_apres}</arg>
+<arg>${credit_avant - 1000}</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-10-06T12:43:58.634794" elapsed="0.000409"/>
+</kw>
+<tag>positif</tag>
+<tag>smoke</tag>
+<status status="PASS" start="2026-10-06T12:43:58.619845" elapsed="0.015475"/>
+</test>
+<test id="s1-s1-t3" name="CT09 Un Appel Sans Jeton Est Refuse" line="68">
+<kw name="GET" owner="RequestsLibrary">
+<msg time="2026-10-06T12:43:58.638547" level="INFO">GET Request : url=http://localhost:8000/v1/abonnes/1/souscriptions 
+ path_url=/v1/abonnes/1/souscriptions 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive'} 
+ body=None 
+ </msg>
+<msg time="2026-10-06T12:43:58.638995" level="INFO">GET Response : url=http://localhost:8000/v1/abonnes/1/souscriptions 
+ status=401, reason=Unauthorized 
+ headers={'date': 'Tue, 06 Oct 2026 12:43:57 GMT', 'server': 'uvicorn', 'www-authenticate': 'Bearer', 'content-length': '204', 'content-type': 'application/problem+json'} 
+ body={"type":"https://api-souscriptions.example/erreurs/jeton-absent","title":"Authentification requise","status":401,"detail":"En-tête Authorization: Bearer absent.","instance":"/v1/abonnes/1/souscriptions"} 
+ </msg>
+<msg time="2026-10-06T12:43:58.639123" level="INFO">${reponse} = &lt;Response [401]&gt;</msg>
+<var>${reponse}</var>
+<arg>${BASE_URL}/v1/abonnes/${ABONNE_ACTIF}/souscriptions</arg>
+<arg>expected_status=anything</arg>
+<doc>Sends a GET request.</doc>
+<status status="PASS" start="2026-10-06T12:43:58.635958" elapsed="0.003192"/>
+</kw>
+<kw name="L'Erreur Doit Etre" owner="api_souscriptions">
+<kw name="Status Should Be" owner="RequestsLibrary">
+<arg>${statut}</arg>
+<arg>${reponse}</arg>
+<doc>Fails if response status code is different than the expected.</doc>
+<status status="PASS" start="2026-10-06T12:43:58.639733" elapsed="0.000184"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${reponse.headers}[content-type]</arg>
+<arg>application/problem+json</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-10-06T12:43:58.640075" elapsed="0.000445"/>
+</kw>
+<kw name="Should End With" owner="BuiltIn">
+<arg>${reponse.json()}[type]</arg>
+<arg>/${code}</arg>
+<doc>Fails if the string `str1` does not end with the string `str2`.</doc>
+<status status="PASS" start="2026-10-06T12:43:58.640656" elapsed="0.000435"/>
+</kw>
+<arg>${reponse}</arg>
+<arg>401</arg>
+<arg>jeton-absent</arg>
+<doc>Vérifie une réponse d'erreur au format Problem Details (RFC 9457).</doc>
+<status status="PASS" start="2026-10-06T12:43:58.639337" elapsed="0.001818"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${reponse.headers}[WWW-Authenticate]</arg>
+<arg>Bearer</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-10-06T12:43:58.641368" elapsed="0.000377"/>
+</kw>
+<tag>securite</tag>
+<tag>smoke</tag>
+<status status="PASS" start="2026-10-06T12:43:58.635562" elapsed="0.006298"/>
+</test>
+<doc>E13, corrigé : automatisation des 12 cas de test manuels de E08 sur /souscriptions.
+Chaque test porte l'identifiant du cas manuel (CT01 à CT12).</doc>
+<status status="PASS" start="2026-10-06T12:43:58.592158" elapsed="0.050136"/>
+</suite>
+<suite id="s1-s2" name="E15 Contrat" source="/home/claude/repo/robot/tests/e15_contrat.robot">
+<kw name="Run Keywords" owner="BuiltIn" type="SETUP">
+<kw name="Ouvrir Une Session Authentifiee" owner="api_souscriptions">
+<kw name="Obtenir Un Jeton" owner="api_souscriptions">
+<variable name="&amp;{formulaire}">
+<msg time="2026-10-06T12:43:58.702966" level="INFO">&amp;{formulaire} = { grant_type=client_credentials | client_id=appli-partenaire | client_secret=secret-partenaire }</msg>
+<var>grant_type=client_credentials</var>
+<var>client_id=${client_id}</var>
+<var>client_secret=${client_secret}</var>
+<status status="PASS" start="2026-10-06T12:43:58.702706" elapsed="0.000302"/>
+</variable>
+<kw name="POST" owner="RequestsLibrary">
+<msg time="2026-10-06T12:43:58.707506" level="INFO">POST Request : url=http://localhost:8000/v1/token 
+ path_url=/v1/token 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Length': '88', 'Content-Type': 'application/x-www-form-urlencoded'} 
+ body=grant_type=client_credentials&amp;client_id=appli-partenaire&amp;client_secret=secret-partenaire 
+ </msg>
+<msg time="2026-10-06T12:43:58.707594" level="INFO">POST Response : url=http://localhost:8000/v1/token 
+ status=200, reason=OK 
+ headers={'date': 'Tue, 06 Oct 2026 12:43:58 GMT', 'server': 'uvicorn', 'content-length': '537', 'content-type': 'application/json'} 
+ body={"access_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhcHBsaS1wYXJ0ZW5haXJlIiwiYXVkIjoiYXBpLXNvdXNjcmlwdGlvbnMiLCJpYXQiOjE3OTEyOTA2MzgsImV4cCI6MTc5MTI5NDIzOCwic2NvcGUiOiJvZmZyZXM6cmVhZCBhYm9ubmVzOnJlYWQgYWJvbm5lczp3cml0ZSBzb3VzY3JpcHRpb25zOnJlYWQgc291c2NyaXB0aW9uczp3cml0ZSB0cmFuc2ZlcnRzOnJlYWQgdHJhbnNmZXJ0czp3cml0ZSJ9.OKwpRF2pYWcWWhhAiheInmB07oncuDcRmjflrkjt6LA","token_type":"Bearer","expires_in":3600,"scope":"offres:read abonnes:read abonnes:write souscriptions:read souscriptions:write transferts:read transferts:write"} 
+ </msg>
+<msg time="2026-10-06T12:43:58.708077" level="INFO">${reponse} = &lt;Response [200]&gt;</msg>
+<var>${reponse}</var>
+<arg>${BASE_URL}/v1/token</arg>
+<arg>data=${formulaire}</arg>
+<arg>expected_status=200</arg>
+<doc>Sends a POST request.</doc>
+<status status="PASS" start="2026-10-06T12:43:58.703156" elapsed="0.004956"/>
+</kw>
+<return>
+<value>${reponse.json()}[access_token]</value>
+<status status="PASS" start="2026-10-06T12:43:58.708189" elapsed="0.000054"/>
+</return>
+<msg time="2026-10-06T12:43:58.708511" level="INFO">${jeton} = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhcHBsaS1wYXJ0ZW5haXJlIiwiYXVkIjoiYXBpLXNvdXNjcmlwdGlvbnMiLCJpYXQiOjE3OTEyOTA2MzgsImV4cCI6MTc5MTI5NDIzOCwic2NvcGUiOiJvZmZyZXM6cmVhZCBhYm9ubmVzOnJlYWQgYWJ...</msg>
+<var>${jeton}</var>
+<arg>${client_id}</arg>
+<arg>${client_secret}</arg>
+<doc>Couche technique. Demande un jeton OAuth2 client_credentials et le retourne.</doc>
+<status status="PASS" start="2026-10-06T12:43:58.702461" elapsed="0.006082"/>
+</kw>
+<variable name="&amp;{entetes}">
+<msg time="2026-10-06T12:43:58.708759" level="INFO">&amp;{entetes} = { Authorization=Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhcHBsaS1wYXJ0ZW5haXJlIiwiYXVkIjoiYXBpLXNvdXNjcmlwdGlvbnMiLCJpYXQiOjE3OTEyOTA2MzgsImV4cCI6MTc5MTI5NDIzOCwic2NvcGUiOiJvZmZyZXM6cmVh...</msg>
+<var>Authorization=Bearer ${jeton}</var>
+<status status="PASS" start="2026-10-06T12:43:58.708597" elapsed="0.000190"/>
+</variable>
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2026-10-06T12:43:58.709264" level="INFO">Creating Session using : alias=api, url=http://localhost:8000, headers={'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhcHBsaS1wYXJ0ZW5haXJlIiwiYXVkIjoiYXBpLXNvdXNjcmlwdGlvbnMiLCJpYXQiOjE3OTEyOTA2MzgsImV4cCI6MTc5MTI5NDIzOCwic2NvcGUiOiJvZmZyZXM6cmVhZCBhYm9ubmVzOnJlYWQgYWJvbm5lczp3cml0ZSBzb3VzY3JpcHRpb25zOnJlYWQgc291c2NyaXB0aW9uczp3cml0ZSB0cmFuc2ZlcnRzOnJlYWQgdHJhbnNmZXJ0czp3cml0ZSJ9.OKwpRF2pYWcWWhhAiheInmB07oncuDcRmjflrkjt6LA'},                     cookies={}, auth=None, timeout=5, proxies=None, verify=False,                     debug=0 </msg>
+<arg>${alias}</arg>
+<arg>${BASE_URL}</arg>
+<arg>headers=${entetes}</arg>
+<arg>timeout=5</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2026-10-06T12:43:58.708951" elapsed="0.000482"/>
+</kw>
+<doc>Couche technique. Crée une session HTTP avec un jeton valide dans l'en-tête Authorization.</doc>
+<status status="PASS" start="2026-10-06T12:43:58.702096" elapsed="0.007435"/>
+</kw>
+<kw name="Ouvrir Une Session Catalogue" owner="api_souscriptions">
+<variable name="&amp;{entetes}">
+<msg time="2026-10-06T12:43:58.710000" level="INFO">&amp;{entetes} = { X-API-Key=cle-demo-001 }</msg>
+<var>X-API-Key=${CLE_API}</var>
+<status status="PASS" start="2026-10-06T12:43:58.709864" elapsed="0.000166"/>
+</variable>
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2026-10-06T12:43:58.710391" level="INFO">Creating Session using : alias=catalogue, url=http://localhost:8000, headers={'X-API-Key': 'cle-demo-001'},                     cookies={}, auth=None, timeout=5, proxies=None, verify=False,                     debug=0 </msg>
+<arg>catalogue</arg>
+<arg>${BASE_URL}</arg>
+<arg>headers=${entetes}</arg>
+<arg>timeout=5</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2026-10-06T12:43:58.710176" elapsed="0.000381"/>
+</kw>
+<doc>Couche technique. Session "catalogue" authentifiée par clé d'API, pour /v1/offres.</doc>
+<status status="PASS" start="2026-10-06T12:43:58.709731" elapsed="0.000894"/>
+</kw>
+<arg>Ouvrir Une Session Authentifiee</arg>
+<arg>AND</arg>
+<arg>Ouvrir Une Session Catalogue</arg>
+<doc>Executes all the given keywords in a sequence.</doc>
+<status status="PASS" start="2026-10-06T12:43:58.701342" elapsed="0.009326"/>
+</kw>
+<test id="s1-s2-t1" name="Contrat Du Catalogue" line="15">
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2026-10-06T12:43:58.715159" level="INFO">GET Request : url=http://localhost:8000/v1/offres 
+ path_url=/v1/offres 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'X-API-Key': 'cle-demo-001'} 
+ body=None 
+ </msg>
+<msg time="2026-10-06T12:43:58.715230" level="INFO">GET Response : url=http://localhost:8000/v1/offres 
+ status=200, reason=OK 
+ headers={'date': 'Tue, 06 Oct 2026 12:43:58 GMT', 'server': 'uvicorn', 'content-length': '1129', 'content-type': 'application/json'} 
+ body={"elements":[{"id":1,"nom":"Pass Jour 500 Mo","type":"data","prix":200,"volume_mo":500,"minutes":0,"validite_jours":1},{"id":2,"nom":"Pass Semaine 2 Go","type":"data","prix":1000,"volume_mo":2048,"minutes":0,"validite_jours":7},{"id":3,"nom":"Pass Mois 10 Go","type":"data","prix":5000,"volume_mo":10240,"minutes":0,"validite_jours":30},{"id":4,"nom":"Pass Mois 25 Go","type":"data","prix":10000,"volume_mo":25600,"minutes":0,"validite_jours":30},{"id":5,"nom":"Appels Jour 30 min","type":"voix","prix":300,"volume_mo":0,"minutes":30,"validite_jours":1},{"id":6,"nom":"Appels Semaine 120 min","type":"voix","prix":1500,"volume_mo":0,"minutes":120,"validite_jours":7},{"id":7,"nom":"Appels Mois 500 min","type":"voix","prix":5000,"volume_mo":0,"minutes":500,"validite_jours":30},{"id":8,"nom":"Mixte Jour","type":"mixte","prix":500,"volume_mo":300,"minutes":20,"validite_jours":1},{"id":9,"nom":"Mixte Semaine","type":"mixte","prix":2500,"volume_mo":3072,"minutes":60,"validite_jours":7},{"id":10,"nom":"Mixte Mois","type":"mixte","prix":8000,"volume_mo":12288,"minutes":300,"validite_jours":30}],"total":12,"offset":0,"limit":10} 
+ </msg>
+<msg time="2026-10-06T12:43:58.715350" level="INFO">${reponse} = &lt;Response [200]&gt;</msg>
+<var>${reponse}</var>
+<arg>catalogue</arg>
+<arg>/v1/offres</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-10-06T12:43:58.711128" elapsed="0.004249"/>
+</kw>
+<kw name="La Reponse Respecte Le Contrat" owner="ContractLibrary">
+<arg>${reponse}</arg>
+<arg>/v1/offres</arg>
+<arg>get</arg>
+<doc>Échoue si le corps de ``reponse`` ne respecte pas le schéma déclaré pour ce chemin, cette méthode et ce statut.</doc>
+<status status="PASS" start="2026-10-06T12:43:58.715545" elapsed="0.040382"/>
+</kw>
+<tag>contrat</tag>
+<tag>smoke</tag>
+<status status="PASS" start="2026-10-06T12:43:58.710745" elapsed="0.045337"/>
+</test>
+<test id="s1-s2-t2" name="Contrat D'Un Abonne" line="20">
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2026-10-06T12:43:58.759539" level="INFO">GET Request : url=http://localhost:8000/v1/abonnes/1 
+ path_url=/v1/abonnes/1 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhcHBsaS1wYXJ0ZW5haXJlIiwiYXVkIjoiYXBpLXNvdXNjcmlwdGlvbnMiLCJpYXQiOjE3OTEyOTA2MzgsImV4cCI6MTc5MTI5NDIzOCwic2NvcGUiOiJvZmZyZXM6cmVhZCBhYm9ubmVzOnJlYWQgYWJvbm5lczp3cml0ZSBzb3VzY3JpcHRpb25zOnJlYWQgc291c2NyaXB0aW9uczp3cml0ZSB0cmFuc2ZlcnRzOnJlYWQgdHJhbnNmZXJ0czp3cml0ZSJ9.OKwpRF2pYWcWWhhAiheInmB07oncuDcRmjflrkjt6LA'} 
+ body=None 
+ </msg>
+<msg time="2026-10-06T12:43:58.759608" level="INFO">GET Response : url=http://localhost:8000/v1/abonnes/1 
+ status=200, reason=OK 
+ headers={'date': 'Tue, 06 Oct 2026 12:43:58 GMT', 'server': 'uvicorn', 'content-length': '126', 'content-type': 'application/json'} 
+ body={"id":1,"msisdn":"+2250700000001","nom":"Kouassi","prenom":"Awa","statut":"actif","credit":11000,"date_creation":"2026-01-15"} 
+ </msg>
+<msg time="2026-10-06T12:43:58.759745" level="INFO">${reponse} = &lt;Response [200]&gt;</msg>
+<var>${reponse}</var>
+<arg>api</arg>
+<arg>/v1/abonnes/1</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-10-06T12:43:58.756612" elapsed="0.003156"/>
+</kw>
+<kw name="La Reponse Respecte Le Contrat" owner="ContractLibrary">
+<arg>${reponse}</arg>
+<arg>/v1/abonnes/{abonne_id}</arg>
+<arg>get</arg>
+<doc>Échoue si le corps de ``reponse`` ne respecte pas le schéma déclaré pour ce chemin, cette méthode et ce statut.</doc>
+<status status="PASS" start="2026-10-06T12:43:58.759896" elapsed="0.000380"/>
+</kw>
+<tag>contrat</tag>
+<tag>smoke</tag>
+<status status="PASS" start="2026-10-06T12:43:58.756268" elapsed="0.004101"/>
+</test>
+<doc>E15, corrigé : tests de contrat. Le fichier OpenAPI publié par l'API sert d'oracle.</doc>
+<status status="PASS" start="2026-10-06T12:43:58.642950" elapsed="0.117667"/>
+</suite>
+<doc>Suites de tests de l'API Souscriptions. Les données sont réinitialisées une fois au départ.</doc>
+<meta name="Declencheur">fusion</meta>
+<meta name="Version_API">1.1.1</meta>
+<status status="PASS" start="2026-10-06T12:43:58.441976" elapsed="0.319087"/>
+</suite>
+<statistics>
+<total>
+<stat pass="5" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+<stat pass="2" fail="0" skip="0">contrat</stat>
+<stat pass="2" fail="0" skip="0">positif</stat>
+<stat pass="1" fail="0" skip="0">securite</stat>
+<stat pass="5" fail="0" skip="0">smoke</stat>
+</tag>
+<suite>
+<stat name="Campagne mercredi" id="s1" pass="5" fail="0" skip="0">Campagne mercredi</stat>
+<stat name="E13 Souscriptions" id="s1-s1" pass="3" fail="0" skip="0">Campagne mercredi.E13 Souscriptions</stat>
+<stat name="E15 Contrat" id="s1-s2" pass="2" fail="0" skip="0">Campagne mercredi.E15 Contrat</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

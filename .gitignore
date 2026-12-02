@@ -1,0 +1,23 @@
+# Environnement Python et caches
+.venv/
+.venv-ci/
+__pycache__/
+*.pyc
+.robocop_cache/
+
+# Résultats d'exécution et journaux
+resultats*/
+results/
+run_*/
+fusion/
+relance/
+api.log
+output.xml
+log.html
+report.html
+!exercices/E10/*.html
+!exercices/E10/*.xml
+!exercices/E16/**
+
+# Paquets téléchargés pour la clé USB
+wheelhouse/

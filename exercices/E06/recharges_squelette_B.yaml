@@ -1,0 +1,66 @@
+# E06, variante B : compléter les zones marquées A COMPLETER.
+# Valider ensuite avec : python -m openapi_spec_validator recharges_squelette_B.yaml
+openapi: 3.1.0
+info:
+  title: API Souscriptions, ressource recharges
+  version: 1.0.0
+servers:
+  - url: http://localhost:8000
+paths:
+  /v1/abonnes/{abonne_id}/recharges:
+    parameters:
+      - name: abonne_id
+        in: path
+        required: true
+        schema: {type: integer}
+    get:
+      summary: Lister les recharges d'un abonné
+      responses:
+        '200':
+          description: Liste des recharges
+          content:
+            application/json:
+              schema:
+                type: array
+                items: {$ref: '#/components/schemas/Recharge'}
+        # A COMPLETER : réponses 401 et 404, avec le schéma Probleme
+    post:
+      summary: Recharger le crédit d'un abonné
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/RechargeCreation'}
+      responses:
+        '201':
+          description: Recharge créée
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Recharge'}
+        # A COMPLETER : réponses 401, 404, 409 (abonné résilié) et 422
+components:
+  schemas:
+    RechargeCreation:
+      type: object
+      required: [montant]
+      properties:
+        montant:
+          type: integer
+          # A COMPLETER : minimum 100, maximum 100000
+        # A COMPLETER : propriété moyen, liste fermée mobile_money, carte_prepayee, agence
+    Recharge:
+      type: object
+      required: [id, abonne_id, montant, statut]
+      properties:
+        id: {type: integer}
+        abonne_id: {type: integer}
+        montant: {type: integer}
+        statut: {type: string, enum: [validee, annulee]}
+    Probleme:
+      type: object
+      required: [type, title, status, detail]
+      properties:
+        type: {type: string}
+        title: {type: string}
+        status: {type: integer}
+        detail: {type: string}

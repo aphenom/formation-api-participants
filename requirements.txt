@@ -1,0 +1,10 @@
+# Versions figées pour toute la session (vérifiées en octobre 2026, Python 3.12).
+fastapi==0.142.2
+uvicorn==0.54.0
+PyJWT==2.15.1
+python-multipart==0.0.32
+robotframework==7.5
+robotframework-requests==0.9.7
+robotframework-robocop==9.1.0
+jsonschema==4.26.0
+openapi-spec-validator==0.9.0

@@ -1,0 +1,24 @@
+# Pipeline Azure DevOps. À placer à la racine du dépôt.
+trigger: [main]
+schedules:
+  - cron: "0 2 * * 1-5"
+    displayName: Campagne de nuit
+    branches: { include: [main] }
+    always: true
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+  - task: UsePythonVersion@0
+    inputs: { versionSpec: '3.12' }
+  - script: bash ci/executer_tests.sh
+    displayName: Tests API Robot Framework
+  - task: PublishTestResults@2
+    condition: always()
+    inputs:
+      testResultsFormat: JUnit
+      testResultsFiles: resultats/xunit.xml
+  - publish: resultats
+    artifact: rapports-robot
+    condition: always()
