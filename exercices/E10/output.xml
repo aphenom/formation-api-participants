@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <robot generator="Robot 7.5 (Python 3.12.3 on linux)" generated="2026-10-06T12:43:45.074992" rpa="false" schemaversion="5">
-<suite id="s1" name="E10 Suite En Echec" source="/home/claude/repo/robot/j3/e10_suite_en_echec.robot">
+<suite id="s1" name="E10 Suite En Echec" source="/home/api_formation/repo/robot/j3/e10_suite_en_echec.robot">
 <test id="s1-t1" name="Prix D'Un Pass Semaine Sans Remise" line="8">
 <kw name="Calculer Prix" owner="forfaits">
 <msg time="2026-10-06T12:43:45.113382" level="INFO">${prix} = 1000</msg>
