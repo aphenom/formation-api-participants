@@ -23,6 +23,16 @@ paths:
               schema:
                 type: array
                 items: {$ref: '#/components/schemas/Recharge'}
+        '401':
+          description: Client non authentifié
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Probleme'}
+        '404':
+          description: Client non authentifié
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Probleme'}
         # A COMPLETER : réponses 401 et 404, avec le schéma Probleme
     post:
       summary: Recharger le crédit d'un abonné
@@ -37,6 +47,11 @@ paths:
           content:
             application/json:
               schema: {$ref: '#/components/schemas/Recharge'}
+        '401':
+          description: Client non authentifié
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Probleme'}
         # A COMPLETER : réponses 401, 404, 409 (abonné résilié) et 422
 components:
   schemas:
@@ -46,6 +61,9 @@ components:
       properties:
         montant:
           type: integer
+          minimum: 100
+          maximum: 100000
+        moyen: {type: string, enum: [mobile_money, carte_prepayee, agence]}
           # A COMPLETER : minimum 100, maximum 100000
         # A COMPLETER : propriété moyen, liste fermée mobile_money, carte_prepayee, agence
     Recharge:

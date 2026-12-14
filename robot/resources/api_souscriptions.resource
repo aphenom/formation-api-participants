@@ -7,7 +7,7 @@ Library          RequestsLibrary
 
 
 *** Variables ***
-${BASE_URL}         http://localhost:8000
+${BASE_URL}         http://127.0.0.1:8003
 ${CLE_API}          cle-demo-001
 # Les secrets sont lus dans les variables d'environnement, avec une valeur par défaut de formation.
 ${CLIENT_ID}        %{API_CLIENT_ID=appli-partenaire}
